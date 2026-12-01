@@ -100,6 +100,8 @@ node cmd/rainflow.mjs measurements.txt > cycles.csv
 
 Input is one decimal number per UTF-8 line, including scientific notation. Blank lines are ignored. With no path or with `-`, the CLI reads stdin. CSV columns are `start_index,end_index,range,mean,half_units`. The last field is 1 for a half cycle and 2 for a full cycle; range is the full peak-to-valley distance, not amplitude. A failing stream returns nonzero and reports the physical line for a bad sample; any rows already emitted remain in the output.
 
+For consumers of the exported file, the [cycle Table Schema](examples/cycles.schema.json) describes the column order, numeric bounds and allowed half-cycle weights.
+
 ### Export cycles above a minimum range
 
 ```sh

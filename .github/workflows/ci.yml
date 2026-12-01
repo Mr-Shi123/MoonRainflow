@@ -2,9 +2,13 @@ name: Verify MoonRainflow
 on: [push, pull_request, workflow_dispatch]
 jobs:
   verify:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -31,3 +35,19 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/rainflow-check"
           "$RUNNER_TEMP/rainflow-check/bin/python" -m pip install rainflow==3.2.0
           "$RUNNER_TEMP/rainflow-check/bin/python" scripts/check_reference.py
+      - name: Check out the CSV schema validator
+        uses: actions/checkout@v4
+        with:
+          repository: Kleinrat/MoonFriction
+          ref: c2f640916f31ca87d3c07f0f266eaea86bbab12e # v0.25.0
+          path: _build/moonfriction
+          persist-credentials: false
+      - name: Validate exported cycle CSV against Table Schema
+        run: |
+          tool=_build/moonfriction
+          moon -C "$tool" update
+          moon -C "$tool" build src/api --target js --release
+          node cmd/rainflow.mjs examples/mathworks-nine.txt > "$RUNNER_TEMP/cycles.csv"
+          node cmd/rainflow.mjs --min-range 10 examples/mathworks-nine.txt > "$RUNNER_TEMP/no-cycles.csv"
+          node "$tool/scripts/cli.mjs" validate-stream examples/cycles.schema.json "$RUNNER_TEMP/cycles.csv"
+          node "$tool/scripts/cli.mjs" validate-stream examples/cycles.schema.json "$RUNNER_TEMP/no-cycles.csv"

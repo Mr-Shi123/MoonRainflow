@@ -112,6 +112,8 @@ node cmd/rainflow.mjs measurements.txt > cycles.csv
 
 省略文件名或传 `-` 可从标准输入持续读取。首行为 `start_index,end_index,range,mean,half_units`；下标从 0 开始、忽略空行。极差是峰谷之差的绝对值，振幅为极差的一半；`half_units / 2` 才是循环次数。结果按**可确定的先后顺序**输出，起止下标未必随输出行递增。遇到非法值会在标准错误报告物理行号、退出码非零；已输出的行会保留，自动化任务请检查退出码后再使用整个文件。
 
+外部程序可按[循环记录的 Table Schema](examples/cycles.schema.json)校验导出文件的列顺序、数值范围与半循环权重。
+
 ### 按最小极差筛选导出的循环
 
 ```sh

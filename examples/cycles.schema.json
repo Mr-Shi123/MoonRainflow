@@ -1,0 +1,9 @@
+{
+  "fields": [
+    {"name": "start_index", "type": "integer", "constraints": {"required": true, "minimum": 0}},
+    {"name": "end_index", "type": "integer", "constraints": {"required": true, "minimum": 0}},
+    {"name": "range", "type": "number", "constraints": {"required": true, "minimum": 0, "maximum": 2e300}},
+    {"name": "mean", "type": "number", "constraints": {"required": true, "minimum": -1e300, "maximum": 1e300}},
+    {"name": "half_units", "type": "integer", "constraints": {"required": true, "enum": [1, 2]}}
+  ]
+}
